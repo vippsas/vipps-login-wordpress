@@ -1184,6 +1184,7 @@ EOF;
     // This maintains the mapping table from Vipps phones to users, which is used for logins once the user is "connected". Before this, you will 
     // either need to be logged in (and connect), or the users' verified email address will be used. IOK 2022-04-01
     public function map_phone_to_user($phone, $sub, $user) {
+        if (!$user || !$user->ID) return;
         global $wpdb;
         $tablename2  = $wpdb->prefix . 'vipps_login_users';
 
@@ -1333,6 +1334,7 @@ EOF;
             $userdata = apply_filters("continue_with_vipps_{$app}_create_userdata", $userdata, $userinfo,$session);
 
             wp_update_user($userdata);
+            $user = get_user_by('id', $user_id); // reload $user after creation. LP 2026-11-30
 
             $this->map_phone_to_user($phone, $sub, $user); # This will make logging in use the *phone* for the Vipps account instead of the account from now on.
             update_user_meta($user_id, '_vipps_just_connected', 1);
@@ -1561,7 +1563,7 @@ EOF;
     public function continue_with_vipps_error_confirm_login ($error,$errordesc,$error_hint='',$sessiondata=array()) {
        $origin = $sessiondata['referer'];
        if (!$origin) $origin = wp_login_url();
-       $message .= "<h2>" . sprintf(__('Cannot log in: It is required for this account to verify login with the %1$s app', 'login-with-vipps'), VippsLogin::CompanyName()) . "</h2>";
+       $message = "<h2>" . sprintf(__('Cannot log in: It is required for this account to verify login with the %1$s app', 'login-with-vipps'), VippsLogin::CompanyName()) . "</h2>";
        $message .= "<p>" . "<b>" . esc_html($error) . "<b>: " .  esc_html($errordesc) . "</p>";
        $message .= "<p>" . sprintf(__("<a href='%s'>Return to your previous page</a> to try again</a>", 'login-with-vipps'), esc_attr($origin)) . "</p>";
        wp_die($message);
