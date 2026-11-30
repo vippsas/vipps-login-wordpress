@@ -286,6 +286,9 @@ class VippsWooLogin{
     public function continue_with_vipps_button_for_carts($type='widget'){
         if (is_user_logged_in()) return false;
         if (!$this->is_active()) return false;
+
+
+        $this->maybe_load_cart_for_rest_api(); // Ensure the cart exists, even when the page is fetched via REST IOK 2026-11-30
         if (!WC()->cart || WC()->cart->get_cart_contents_count() == 0) return false;
 
         $gw = $this->is_gateway_active();
