@@ -253,6 +253,25 @@ class VippsWooLogin{
         return intval($options['woo-login']);
     }
 
+    // Newer version of Woo does not load the cart in the rest api. If we need it, we should call this. IOK 2026-11-30
+    public function maybe_load_cart_for_rest_api () {
+        // Introduced in version 6.5.0 IOK 2026-11-30
+        if (! function_exists('wp_is_rest_endpoint')) return false;
+        if (! function_exists('WC')) return false; 
+        if (wp_is_rest_endpoint() && is_null(WC()->cart)) {
+            WC()->frontend_includes();
+            if ( ! WC()->session instanceof WC_Session ) {
+                WC()->session = new WC_Session_Handler();
+                WC()->session->init();
+            }
+            if (is_null( WC()->customer)) {
+                WC()->customer = new WC_Customer( get_current_user_id(), true );
+            }
+            WC()->cart = new WC_Cart();
+            WC()->cart->get_cart_from_session();
+        }
+        return WC()->cart;
+    }
 
     // Action handlers; basically these just write out a button. IOK 2019-10-14
     public function cart_continue_with_vipps () {
