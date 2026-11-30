@@ -14,8 +14,8 @@ END_METADATA -->
 ![Support and development by WP Hosting ](./docs/images/wphosting.svg#gh-light-mode-only)![Support and development by WP Hosting](./docs/images/wphosting_dark.svg#gh-dark-mode-only)
 
 
-*This plugin is built and maintained by [WP Hosting](https://www.wp-hosting.no/) and is hosted on [GitHub](https://github.com/vippsas/vipps-login-wordpress) and at [Login with Vipps on WordPress](https://wordpress.org/support/plugin/login-with-vipps/).
-For support, contact [WordPress: *Login with Vipps Support*](https://wordpress.org/support/plugin/login-with-vipps/).*
+*This plugin is built and maintained by [WP Hosting](https://www.wp-hosting.no/) and is hosted on [GitHub](https://github.com/vippsas/vipps-login-wordpress) and at [Login with Vipps MobilePay on WordPress](https://wordpress.org/support/plugin/login-with-vipps/).
+For support, contact [WordPress: *Login with Vipps and MobilePay Support*](https://wordpress.org/support/plugin/login-with-vipps/).*
 
 <!-- START_COMMENT -->
 💥 Please use the plugin pages on [https://developer.vippsmobilepay.com](https://developer.vippsmobilepay.com/docs/plugins/). 💥
@@ -23,11 +23,11 @@ For support, contact [WordPress: *Login with Vipps Support*](https://wordpress.o
 
 One platform gathering more than 11 million users and more than 400,000 merchants across the Nordics.
 
-*Login with Vipps* is the easiest way to sign in and create an account. No need to worry about usernames and passwords. All you need to sign in is your phone number and Vipps, and you are logged in. Fully integrated with WooCommerce. Easy to customize for your own applications.
+*Login with Vipps MobilePay* is the easiest way to sign in and create an account. No need to worry about usernames and passwords. All you need to sign in is your phone number, Vipps or MobilePay, and you are logged in. Fully integrated with WooCommerce. Easy to customize for your own applications.
 
-*Login with Vipps* suits all websites that need users to sign in and want to tailor content and dialogue with their customers.
+*Login with Vipps MobilePay* suits all websites that need users to sign in and want to tailor content and dialogue with their customers.
 
-* Anyone with Vipps can create a profile on your website with just one click and can be directly signed in at the next visit.
+* Anyone with Vipps or MobilePay can create a profile on your website with just one click and can be directly signed in at the next visit.
 * Your customers get what they want faster
 * You get more people signed in, leading to more insight and increased conversion.
 
@@ -44,7 +44,7 @@ One platform gathering more than 11 million users and more than 400,000 merchant
 
 ### Fully integrated with WooCommerce
 
-Allows login and registration on your account pages, cart, checkout and via shortcodes. Addresses automatically synchronized with Vipps on login.
+Allows login and registration on your account pages, cart, checkout and via shortcodes. Addresses automatically synchronized with Vipps or MobilePay on login.
 
 ### No need for usernames and passwords
 
@@ -52,19 +52,19 @@ Users don't need to worry about forgetting usernames and passwords. All they nee
 
 ### User can register with one click
 
-Login with Vipps is the easiest way to create a new account. Sharing high-quality data from the user's Vipps profile with the site owner. Available information includes name, email, address, phone number, and birthdate. The identity of all Vipps users is verified by each market's leading electronic IDs, so rest assured that these are real people with correct name and information.  (Please note: Standard WordPress does not register information other than name and email, so apart from WooCommerce, you will need to write code to use this information for your particular application.)
+Login with Vipps MobilePay is the easiest way to create a new account. Sharing high-quality data from the user's Vipps profile with the site owner. Available information includes name, email, address, phone number, and birthdate. The identity of all Vipps MobilePay users is verified by each market's leading electronic IDs, so rest assured that these are real people with correct name and information.  (Please note: Standard WordPress does not register information other than name and email, so apart from WooCommerce, you will need to write code to use this information for your particular application.)
 
 ### Link existing account
 
-Already registered users can link their current accounts when signing in with Vipps or from their account page. Users can choose to update their address information from Vipps.
+Already registered users can link their current accounts when signing in with Vipps MobilePay or from their account page. Users can choose to update their address information from Vipps MobilePay.
 
 ### Fully integrated with WooCommerce and available for all relevant areas of your store
 
-Login with Vipps can be added to all relevant pages in your web shop: login, registration, cart, and checkout pages.
+Login with Vipps MobilePay can be added to all relevant pages in your web shop: login, registration, cart, and checkout pages.
 
-### Vipps Login
+### Vipps MobilePay Login
 
-New site owners need to set up an agreement with Vipps to use the service. This can be ordered on the [business portal](https://portal.vippsmobilepay.com).
+New site owners need to set up an agreement with Vipps MobilePay to use the service. This can be ordered on the [business portal](https://portal.vippsmobilepay.com).
 Read more about pricing on [vippsmobilepay.com](https://vippsmobilepay.com/pricing/login).
 
 ### Customizable for your application
@@ -102,11 +102,11 @@ These are the main steps:
 * Define your own action, like `submit address`.
 * Create your button. The handler should call the static method `ContinueWithVipps::getAuthRedirect($action)`. You can also provide an array of session data which will be available in your handlers, and restrict the scope of the data to retrieve from Vipps. The return value is a URL to which you should redirect your user.
 * Create your error handler. This should be hooked to `continue_with_vipps_error_*your action*`. It will receive an error string, a description of the error, sometimes an error hint, and the contents of your session (which will no longer be active). You will need to redirect to your error page here and show your user the error. The redirect is important, you should not output content in this action.
-* Create your success handler. This should be hooked to `continue_with_vipps_*your action*`. It will receive an array of [userinfo from Vipps](https://developer.vippsmobilepay.com/api/userinfo/), and a live session. This handler too should end with a redirect to your success page.
+* Create your success handler. This should be hooked to `continue_with_vipps_*your action*`. It will receive an array of [userinfo from Vipps MobilePay](https://developer.vippsmobilepay.com/api/userinfo/), and a live session. This handler too should end with a redirect to your success page.
 
 The rest is a simple matter of programming.
 
 ## Support
 
 For issues with the plugin,
-contact [WordPress: *Login with Vipps Support*](https://wordpress.org/support/plugin/login-with-vipps/).
+contact [WordPress: *Login with Vipps and MobilePay Support*](https://wordpress.org/support/plugin/login-with-vipps/).
