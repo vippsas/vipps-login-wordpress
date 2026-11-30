@@ -3,7 +3,7 @@
   "apiVersion": 3,
   "name": "login-with-vipps/continue-with-vipps-cart",
   "version": "1.0.0",
-  "title": "Continue with Vipps MobilePay (cart)",
+  "title": "Continue with Vipps (cart)",
   "keywords": [
     "WooCommerce",
     "woo-gutenberg-products-block",
