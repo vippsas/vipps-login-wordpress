@@ -1184,6 +1184,7 @@ EOF;
     // This maintains the mapping table from Vipps phones to users, which is used for logins once the user is "connected". Before this, you will 
     // either need to be logged in (and connect), or the users' verified email address will be used. IOK 2022-04-01
     public function map_phone_to_user($phone, $sub, $user) {
+        if (!$user || !$user->ID) return;
         global $wpdb;
         $tablename2  = $wpdb->prefix . 'vipps_login_users';
 
@@ -1333,6 +1334,7 @@ EOF;
             $userdata = apply_filters("continue_with_vipps_{$app}_create_userdata", $userdata, $userinfo,$session);
 
             wp_update_user($userdata);
+            $user = get_user_by('id', $user_id); // reload $user after creation. LP 2026-11-30
 
             $this->map_phone_to_user($phone, $sub, $user); # This will make logging in use the *phone* for the Vipps account instead of the account from now on.
             update_user_meta($user_id, '_vipps_just_connected', 1);
