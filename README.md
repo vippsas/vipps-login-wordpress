@@ -1,8 +1,8 @@
 <!-- START_METADATA
 ---
-title: Vipps MobilePay Login for WordPress and WooCommerce
+title: Vipps/MobilePay Login for WordPress and WooCommerce
 sidebar_position: 1
-description: Allow customers to log in to WordPress and WooCommerce websites using the Vipps app.
+description: Allow customers to log in to WordPress and WooCommerce websites using the Vipps or MobilePay app.
 pagination_next: null
 pagination_prev: null
 section: Plugins
